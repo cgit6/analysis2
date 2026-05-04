@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "game_id": 1312,
+  "bet_mode": 0,
+  "matches": [
+    {
+      "common": {
+        "seed_index": 100,
+        "win_x": 18.0,
+        "seed_weight": 1.0,
+        "bet": 20,
+        "total_win": 360,
+        "flags": {
+          "has_fg": true,
+          "has_retrigger": false
+        }
+      },
+      "bg": {
+        "win": 120,
+        "scatter_count": 3,
+        "drop_n": 4,
+        "win_symbols": [],
+        "win_counts": []
+      },
+      "fg": {
+        "wins": [60, 80, 100],
+        "actual_round_n": 3,
+        "drop_ns": [2, 1, 0],
+        "win_symbols": [],
+        "win_counts": []
+      },
+      "features": {
+        "special_symbol": {},
+        "special_settle": {}
+      }
+    }
+  ]
+}

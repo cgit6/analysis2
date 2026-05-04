@@ -1,0 +1,20 @@
+{
+  "game_id": 1803,
+  "bet_mode": 0,
+  "matches": [
+    {
+      "index": 11,
+      "multiplier_x": 25.0,
+      "weight": 0.75,
+      "has_free_game": true,
+      "has_fg_retrigger": false
+    },
+    {
+      "index": 12,
+      "multiplier_x": 5.0,
+      "weight": 0.25,
+      "has_free_game": false,
+      "has_fg_retrigger": false
+    }
+  ]
+}

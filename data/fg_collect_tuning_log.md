@@ -1,0 +1,241 @@
+# FG Collect Tuning Log
+
+Date: 2026-04-24
+Target: Keep tag rules and collect targets unchanged, but improve optimizer collect throughput by tuning YAML only where possible.
+
+## Baseline
+
+- Active tag semantics:
+  - `fg_total_mult_5`: FG cumulative multiplier >= 5
+  - `fg_win_round_half`: FG has at least 6 winning rounds
+  - `fg_late_win_30`: rounds 7~15 contribute at least 30% of FG total win
+- Active normal FG multiplier profile:
+  - `FreeMultiProb: [4000,1800,700,260,100,40,20,10,5,3,2,25,20,15,12,10,8]`
+  - `FreeMultiLvUp: [1000,650,260,170,130,100,80,70,60,55,45,40,30,25,25,20,0]`
+- Baseline diagnostics on current config:
+  - 200k spins class counts:
+    - `lv1-free-spark=14`
+    - `lv1-free-rise=1992`
+    - `lv1-free-burst=3078`
+    - `lv1-free-surge=4638`
+    - `lv1-free-frenzy=777`
+    - `lv1-free-peak=211`
+    - `lv2-free-rise=872`
+    - `lv2-free-burst=1542`
+    - `lv2-free-surge=2561`
+    - `lv2-free-frenzy=464`
+    - `lv2-free-peak=137`
+    - `lv3-free-burst=45`
+    - `lv3-free-surge=472`
+    - `lv3-free-frenzy=91`
+    - `lv3-free-peak=33`
+- Baseline actual collect snapshot:
+  - `lv1-free-spark` and `lv3-*` are moving, but not fast enough relative to collect targets.
+
+## Iteration Notes
+
+- Iteration 0:
+  - Action: Establish baseline and inspect current free reel structure before changing YAML again.
+  - Result:
+    - `Normal Free Start/Fill` currently use reel sets `0/1`.
+    - Baseline issue remains:
+      - `lv1-free-spark` is still structurally rare.
+      - `lv3-*` counts are too low relative to collect targets.
+
+- Iteration 1:
+  - Action: Test coarse free strip changes on current normal free reels.
+  - Method:
+    - Replace selected `L1/L2/H4` occurrences with `L4/L5` on reel set `0`, `1`, or both.
+  - Result:
+    - Weakening free strips raises some mid/high FG class counts, especially `lv3-*`, but consistently reduces `lv1-free-spark`.
+    - Example:
+      - `fill1-l1l2-to-l5-every3`:
+        - `lv1-free-spark=5`
+        - `lv3-free-burst=76`
+        - `lv3-free-peak=46`
+      - `current`:
+        - `lv1-free-spark=14`
+        - `lv3-free-burst=45`
+        - `lv3-free-peak=33`
+    - Conclusion:
+      - Strip-only weakening is not enough. It helps upper classes but over-compresses the low-end shape.
+
+- Iteration 2:
+  - Action: Test coarse strip changes plus lower multiplier profiles.
+  - Method:
+    - Combine selected strip changes with `midlow-profile` and `midlow-prob-original-lvup`.
+  - Result:
+    - Lower profiles shift many samples out of `frenzy/peak`, but still do not rescue `spark`.
+    - Example:
+      - `both-l1l2-to-l5-every3-midlow-profile`:
+        - `lv1-free-spark=8`
+        - `lv3-free-burst=219`
+        - `lv3-free-peak=7`
+      - `both-l1l2-to-l5-every3-midlow-prob-original-lvup`:
+        - `lv1-free-spark=3`
+        - `lv3-free-burst=248`
+        - `lv3-free-peak=8`
+    - Conclusion:
+      - Strip + lower profile can raise `lv3-burst/surge`, but peak classes collapse and `spark` still does not become collect-friendly.
+
+- Iteration 3:
+  - Action: Test normal mode mixing in buy-feature free reel sets via `FreeStartReelChooseWeight / FreeFillReelChooseWeight`.
+  - Result:
+    - Using buy-feature fill reel set `3` in normal mode is the first meaningful structural win.
+    - Key variants:
+      - `start0-fill3`:
+        - `lv1-free-spark=13`
+        - `lv1-free-rise=2845`
+        - `lv1-free-burst=5020`
+        - `lv1-free-peak=301`
+        - `lv3-free-burst=107`
+        - `lv3-free-peak=39`
+      - `current`:
+        - `lv1-free-spark=14`
+        - `lv1-free-burst=3078`
+        - `lv3-free-burst=45`
+        - `lv3-free-peak=33`
+    - Conclusion:
+      - `Normal Free Start = set0`, `Normal Free Fill = set3` is currently the strongest single structural change found.
+
+- Iteration 4:
+  - Action: Test normal mode base reel choose weight variants.
+  - Result:
+    - Mixing buy-feature base start reel set `2` strongly boosts `lv1` 4-scatter classes, but almost kills `lv2/lv3`.
+    - Example:
+      - `base2-fill3`:
+        - `lv1-free-spark=101`
+        - `lv2-free-rise=0`
+        - `lv3-free-burst=0`
+    - Conclusion:
+      - Buy-feature base reels bias too hard toward 4-scatter style triggers for normal collect use.
+
+- Iteration 5:
+  - Action: Test combined base/free reel choose weight variants.
+  - Result:
+    - `free-start0-fill3` remains the best balanced option.
+    - `base0-fill3-free-start0-fill3` improves `lv3` somewhat further, but lowers `spark`.
+    - Key numbers:
+      - `free-start0-fill3`:
+        - `lv1-free-spark=13`
+        - `lv3-free-burst=107`
+        - `lv3-free-surge=611`
+        - `lv3-free-frenzy=124`
+        - `lv3-free-peak=39`
+      - `base0-fill3-free-start0-fill3`:
+        - `lv1-free-spark=10`
+        - `lv3-free-burst=134`
+        - `lv3-free-surge=714`
+        - `lv3-free-frenzy=138`
+        - `lv3-free-peak=41`
+    - Conclusion:
+      - Base mix can help upper FG classes, but the tradeoff against `spark` is still visible.
+
+- Iteration 6:
+  - Action: Keep `Normal Free Start = set0`, `Normal Free Fill = set3`, then tune only free reel set `3`.
+  - Method:
+    - Replace selected `L1/L2` occurrences on free reel set `3` with `L5`.
+  - Result:
+    - This is the first direction that improves both `spark` and `lv3`.
+    - Key variants:
+      - `start0-fill3-set3-l1l2-to-l5-every3`:
+        - `lv1-free-spark=19`
+        - `lv2-free-rise=1619`
+        - `lv3-free-burst=153`
+        - `lv3-free-surge=716`
+        - `lv3-free-peak=50`
+      - `start0-fill3-set3-l1l2-to-l5-every2`:
+        - `lv1-free-spark=17`
+        - `lv2-free-burst=3076`
+        - `lv3-free-burst=176`
+        - `lv3-free-surge=698`
+        - `lv3-free-peak=54`
+    - Conclusion:
+      - `set3` weakening is more effective than weakening original normal free fill set `1`.
+
+- Iteration 7:
+  - Action: Add base fill set `3` while keeping the tuned `free start0-fill3` path.
+  - Result:
+    - `base0-fill3-free-start0-fill3-set3-l1l2-to-l5-every2` is the best balanced candidate so far.
+    - Metrics:
+      - `lv1-free-spark=19`
+      - `lv1-free-rise=3501`
+      - `lv1-free-burst=6172`
+      - `lv1-free-frenzy=994`
+      - `lv2-free-rise=1572`
+      - `lv2-free-burst=3260`
+      - `lv2-free-peak=198`
+      - `lv3-free-burst=197`
+      - `lv3-free-surge=746`
+      - `lv3-free-frenzy=145`
+      - `lv3-free-peak=57`
+    - Compared with baseline:
+      - `lv1-free-spark`: `14 -> 19`
+      - `lv3-free-burst`: `45 -> 197`
+      - `lv3-free-peak`: `33 -> 57`
+    - Conclusion:
+      - Best candidate found so far is:
+        - `Mode0 BaseStart = set0`
+        - `Mode0 BaseFill = set3`
+        - `Mode0 FreeStart = set0`
+        - `Mode0 FreeFill = set3`
+        - free reel set `3`: replace every 2nd `L1/L2` with `L5`
+
+- Iteration 8:
+  - Decision pending:
+    - Option A: directly modify current free reel set `3` and accept buyfeature free fill also changes.
+    - Option B: duplicate free reel set `3` into a new normal-only reel set and point mode0 to it.
+  - Next step:
+    - Validate the best candidate in actual optimizer collect flow after YAML update.
+
+- Iteration 9:
+  - Action: Chose Option B and updated YAML.
+  - YAML changes:
+    - Added `ReelSetIdx[4]` under free mode as a new normal-only tuned fill reel set.
+    - `ReelSetIdx[4]` is copied from free `ReelSetIdx[3]` and replaces every 2nd `L1/L2` with `L5`.
+    - `Mode0 BaseFillReelChooseWeight`: changed to use base reel set `3`.
+    - `Mode0 FreeFillReelChooseWeight`: changed to use new free reel set `4`.
+    - `Mode1 Free*` weights extended to 5 entries to keep buyfeature on free reel sets `2/3`.
+  - Result:
+    - Real-engine diagnostics on updated YAML:
+      - `lv1-free-spark=22`
+      - `lv1-free-rise=4150`
+      - `lv1-free-burst=7054`
+      - `lv2-free-burst=3417`
+      - `lv3-free-burst=299`
+      - `lv3-free-peak=76`
+    - Conclusion:
+      - New normal-only fill set improved all FG class counts versus earlier baseline.
+
+- Iteration 10:
+  - Action: Small-weight base-start mix to recover more `spark`.
+  - YAML change:
+    - `Mode0 BaseStartReelChooseWeight`: `[1,0,0,0] -> [3,0,1,0]`
+  - Result:
+    - Real-engine diagnostics:
+      - `lv1-free-spark=61`
+      - `lv1-free-rise=8996`
+      - `lv1-free-burst=13857`
+      - `lv2-free-burst=2576`
+      - `lv3-free-burst=235`
+      - `lv3-free-peak=54`
+    - Actual collect snapshots:
+      - around `210k` processed:
+        - `lv1-free-spark=176`
+        - `lv3-free-burst=667`
+        - `lv3-free-peak=115`
+      - around `1.48M` processed:
+        - `lv1-free-spark=1220`
+        - `lv3-free-burst=4655`
+        - `lv3-free-peak=879`
+      - around `2.60M` processed:
+        - `lv1-free-spark=2802`
+        - `lv3-free-burst=11031`
+        - `lv3-free-peak=2124`
+    - Projected end-state from late collect snapshots:
+      - `lv1-free-spark` approximately `3k`
+      - `lv3-free-burst` approximately `11.8k`
+      - `lv3-free-peak` approximately `2.3k`
+    - Conclusion:
+      - This is the best balanced YAML found in this tuning cycle.
+      - It materially improves collect throughput, but still does not fully satisfy the original collect targets for the hardest classes.

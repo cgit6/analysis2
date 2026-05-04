@@ -1,0 +1,123 @@
+{
+  "schema_version": 3,
+  "game_id": 1801,
+  "bet_mode": 0,
+  "capabilities": {
+    "has_fg": true,
+    "has_retrigger": true,
+    "has_scatter_trigger": true,
+    "has_drop_chain": true,
+    "has_multiplier_symbol": true,
+    "has_symbol_frequency": true,
+    "has_mystery_feature": false,
+    "has_special_symbol": false,
+    "has_split_feature": false,
+    "has_sticky_feature": false,
+    "has_special_settle": false,
+    "has_super_scatter": false,
+    "has_bg_zero_profile": true,
+    "win_model": "count"
+  },
+  "matches": [
+    {
+      "common": {
+        "seed_index": 1,
+        "win_x": 4.0,
+        "seed_weight": 0.4,
+        "bet": 20,
+        "total_win": 80,
+        "flags": {
+          "has_fg": false,
+          "has_retrigger": false
+        }
+      },
+      "bg": {
+        "win": 80,
+        "scatter_count": 2,
+        "drop_n": 1,
+        "win_symbols": [9],
+        "win_counts": [8]
+      },
+      "fg": {
+        "wins": [],
+        "actual_round_n": 0,
+        "drop_ns": [],
+        "win_symbols": [],
+        "win_counts": []
+      },
+      "features": {
+        "bg_zero_profile": {
+          "start_scatter_count": 2,
+          "start_symbol_counts": [
+            {"symbol_id": 2, "count": 2},
+            {"symbol_id": 9, "count": 8}
+          ],
+          "multiplier_values": [3, 3]
+        },
+        "multiplier_symbol": {
+          "bg": {
+            "round_totals": [6],
+            "round_symbol_counts": [2],
+            "settle_values": [3, 3]
+          },
+          "fg": {
+            "acc_total": 0,
+            "round_totals": [],
+            "round_symbol_counts": [],
+            "round_values": []
+          }
+        }
+      }
+    },
+    {
+      "common": {
+        "seed_index": 2,
+        "win_x": 12.0,
+        "seed_weight": 0.6,
+        "bet": 20,
+        "total_win": 240,
+        "flags": {
+          "has_fg": true,
+          "has_retrigger": true
+        }
+      },
+      "bg": {
+        "win": 40,
+        "scatter_count": 4,
+        "drop_n": 0,
+        "win_symbols": [8],
+        "win_counts": [10]
+      },
+      "fg": {
+        "wins": [40, 0, 160],
+        "actual_round_n": 3,
+        "drop_ns": [2, 0, 1],
+        "win_symbols": [[7], [], [10]],
+        "win_counts": [[8], [], [12]]
+      },
+      "features": {
+        "bg_zero_profile": {
+          "start_scatter_count": 4,
+          "start_symbol_counts": [
+            {"symbol_id": 2, "count": 4},
+            {"symbol_id": 8, "count": 10}
+          ],
+          "multiplier_values": []
+        },
+        "multiplier_symbol": {
+          "bg": {
+            "round_totals": [0],
+            "round_symbol_counts": [0],
+            "settle_values": []
+          },
+          "fg": {
+            "acc_total": 20,
+            "round_totals": [2, 0, 4],
+            "round_symbol_counts": [1, 0, 2],
+            "round_values": [[2], [], [1, 3]]
+          }
+        }
+      }
+    }
+  ]
+}

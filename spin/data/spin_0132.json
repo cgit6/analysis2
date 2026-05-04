@@ -1,0 +1,352 @@
+{
+  "_meta": {
+    "index": 132,
+    "fetched_at": "2026-04-24T05:21:37.334876+00:00",
+    "source_url": "https://b939-202-39-33-47.ngrok-free.app/v1/spin?game=storm_of_seth1&gid=1801&bet=20&bet_mode=0&bet_mult=1&uid=true"
+  },
+  "data": {
+    "game": "storm_of_seth1",
+    "gameid": 1801,
+    "win": 60,
+    "bet": 20,
+    "betmode": 0,
+    "betmult": 1,
+    "gamemodes": [
+      {
+        "win": 60,
+        "modeid": 0,
+        "isend": true,
+        "trigger": 0,
+        "acts": [
+          {
+            "acttype": "InitBaseGenScreen",
+            "id": 0,
+            "round": 0,
+            "step": 0,
+            "act": 0,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0,
+            "screen": [
+              7,
+              7,
+              6,
+              2,
+              9,
+              5,
+              8,
+              7,
+              7,
+              6,
+              9,
+              6,
+              8,
+              8,
+              7,
+              9,
+              10,
+              6,
+              9,
+              3,
+              8,
+              9,
+              7,
+              8,
+              7,
+              3,
+              8,
+              1,
+              7,
+              8
+            ]
+          },
+          {
+            "acttype": "UpdateMulti",
+            "id": 1,
+            "round": 0,
+            "step": 0,
+            "act": 1,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0,
+            "screen": [
+              7,
+              7,
+              6,
+              2,
+              9,
+              5,
+              8,
+              7,
+              7,
+              6,
+              9,
+              6,
+              8,
+              8,
+              7,
+              9,
+              10,
+              6,
+              9,
+              3,
+              8,
+              9,
+              7,
+              8,
+              7,
+              3,
+              8,
+              1,
+              7,
+              8
+            ],
+            "details": [
+              {
+                "win": 20,
+                "symbol": 7,
+                "line": 0,
+                "count": 8,
+                "comb": 0,
+                "direction": 0,
+                "hits": [
+                  0,
+                  1,
+                  7,
+                  8,
+                  14,
+                  22,
+                  24,
+                  28
+                ]
+              }
+            ],
+            "ext": {
+              "nowmulti": 2,
+              "multisympos": [
+                27
+              ],
+              "multisymmults": [
+                2
+              ],
+              "SymWin": 20
+            }
+          },
+          {
+            "acttype": "Gravity",
+            "id": 2,
+            "round": 0,
+            "step": 0,
+            "act": 2,
+            "is_step_end": true,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0,
+            "screen": [
+              0,
+              0,
+              0,
+              2,
+              0,
+              5,
+              0,
+              0,
+              0,
+              6,
+              0,
+              6,
+              8,
+              8,
+              6,
+              9,
+              9,
+              6,
+              8,
+              3,
+              8,
+              9,
+              9,
+              8,
+              9,
+              3,
+              8,
+              1,
+              10,
+              8
+            ],
+            "ext": {
+              "nowmulti": 2,
+              "multisympos": [
+                27
+              ],
+              "multisymmults": [
+                2
+              ],
+              "SymWin": 20,
+              "AccSymWin": 20
+            }
+          },
+          {
+            "acttype": "FillScreen",
+            "id": 3,
+            "round": 0,
+            "step": 1,
+            "act": 0,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0,
+            "screen": [
+              2,
+              11,
+              5,
+              2,
+              2,
+              5,
+              3,
+              5,
+              9,
+              6,
+              7,
+              6,
+              8,
+              8,
+              6,
+              9,
+              9,
+              6,
+              8,
+              3,
+              8,
+              9,
+              9,
+              8,
+              9,
+              3,
+              8,
+              1,
+              10,
+              8
+            ]
+          },
+          {
+            "acttype": "UpdateMulti",
+            "id": 4,
+            "round": 0,
+            "step": 1,
+            "act": 1,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0,
+            "screen": [
+              2,
+              11,
+              5,
+              2,
+              2,
+              5,
+              3,
+              5,
+              9,
+              6,
+              7,
+              6,
+              8,
+              8,
+              6,
+              9,
+              9,
+              6,
+              8,
+              3,
+              8,
+              9,
+              9,
+              8,
+              9,
+              3,
+              8,
+              1,
+              10,
+              8
+            ],
+            "ext": {
+              "nowmulti": 3,
+              "multisympos": [
+                27
+              ],
+              "multisymmults": [
+                3
+              ],
+              "AccSymWin": 20
+            }
+          },
+          {
+            "acttype": "RoundWin",
+            "id": 5,
+            "round": 0,
+            "step": 1,
+            "act": 2,
+            "is_round_end": true,
+            "is_step_end": true,
+            "nowtotalwin": 60,
+            "roundaccwin": 60,
+            "stepaccwin": 60,
+            "actwin": 60,
+            "screen": [
+              2,
+              11,
+              5,
+              2,
+              2,
+              5,
+              3,
+              5,
+              9,
+              6,
+              7,
+              6,
+              8,
+              8,
+              6,
+              9,
+              9,
+              6,
+              8,
+              3,
+              8,
+              9,
+              9,
+              8,
+              9,
+              3,
+              8,
+              1,
+              10,
+              8
+            ],
+            "ext": {
+              "nowmulti": 3,
+              "multisympos": [
+                27
+              ],
+              "multisymmults": [
+                3
+              ],
+              "AccSymWin": 20
+            }
+          }
+        ]
+      }
+    ],
+    "isend": true,
+    "spin_state": {
+      "start_b64u": "gLZsVgqCuYwDAAAAAAAAAA",
+      "after_b64u": "kEzR451ci4YDAAAAAAAAAA"
+    }
+  }
+}

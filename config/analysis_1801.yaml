@@ -1,0 +1,107 @@
+config_version: 1
+game_id: 1801
+
+# 共同分析: 任意一款遊戲都需要跑的分析
+common:
+  sample_quality:
+    filter_threshold: 1.0e-10 # 低權重過濾邊界
+    min_kept_sample_n: 2000000 # 剩餘最少數量
+    max_dropped_weight_ratio_warn: 0.001
+    max_dropped_weight_ratio_fail: 0.001
+    coverage_missing_warn: true
+    coverage_bg_ranges:
+      - [0.0, 0.0]
+      - [0.0, 1.0]
+      - [1.0, 2.0]
+      - [2.0, 5.0]
+      - [5.0, 10.0]
+      - [10.0, 20.0]
+      - [20.0, 50.0]
+      - [50.0, 100.0]
+      - [100.0, 300.0]
+      - [300.0, 500.0]
+    
+    # 這個應該放在 "特色分析"
+    coverage_fg_ranges:
+      - [5.0, 10.0]
+      - [10.0, 20.0]
+      - [20.0, 50.0]
+      - [50.0, 100.0]
+      - [100.0, 300.0]
+      - [300.0, 500.0]
+      - [500.0, 1000.0]
+      - [1000.0, 2000.0]
+      - [2000.0, 10000.0]
+
+  payout:
+    median_min_fail: 0.0
+    median_bg_only_exclude_zero_wins: true
+    median_bg_only_min_fail: 0.5
+    median_bg_only_max_fail: 1.0
+    median_fg_only_min_fail: 31.0
+    median_fg_only_max_fail: 45.0
+    bg_max_x: 500.0
+    fg_max_x: 10000.0
+
+  bg:
+    bg_hit_rate_min_warn: 0.28
+    bg_hit_rate_min_fail: 0.28
+    bg_hit_rate_max_warn: 0.30
+    bg_hit_rate_max_fail: 0.30
+
+
+# 根據每一款遊戲中獨立的特色定義獨特的驗證指標
+features:
+  # FG 相關的定義
+  fg:
+    fg_trigger_rate_min_warn: 0.006
+    fg_trigger_rate_min_fail: 0.006
+    fg_trigger_rate_max_warn: 0.008
+    fg_trigger_rate_max_fail: 0.008
+    fg_retrigger_rate_min_warn: 0.01
+    fg_retrigger_rate_min_fail: 0.01
+    fg_retrigger_rate_max_warn: 0.02
+    fg_retrigger_rate_max_fail: 0.02
+    fg_hit_round_rate_min_warn: 0.05
+    fg_min_hit_rounds_window: 15
+    fg_min_hit_rounds_min_fail: 3 # FG 至少中幾回合
+    fg_segment_815_win_share_min_fail: 0.30
+    fg_segment_815_win_share_max_fail: 1.0
+    fg_scatter_min_win_x_gt_after_4: 5.0
+    fg_scatter_min_win_x_gt_after_5: 25.0
+    fg_scatter_min_win_x_gt_after_6: 50.0
+    fg_scatter_min_acc_total_mult_ge_after_4: 5.0
+    fg_scatter_min_acc_total_mult_ge_after_5: 5.0
+    fg_scatter_min_acc_total_mult_ge_after_6: 10.0
+
+  scatter:
+    scatter_weight_sum_tolerance: 0.000001
+
+  drop:
+    drop_n_max_warn: 4
+    drop_n_max_fail: 4
+
+  multiplier:
+    multiplier_effective_share_bg_min_fail: 0.2
+    multiplier_effective_share_bg_max_fail: 1.0
+    multiplier_effective_share_fg_min_fail: 0.5
+    multiplier_effective_share_fg_max_fail: 1.0
+    multiplier_wasted_ratio_warn: 0.80
+    multiplier_wasted_ratio_fail: 0.98
+    multiplier_discrete_bg_bins:
+      - [2.0, 5.0]
+      - [6.0, 12.0]
+      - [15.0, 50.0]
+      - [100.0, 500.0]
+    multiplier_discrete_bg_bin_min_fail: [0.4, 0.1, 0.01, 0.0]
+    multiplier_discrete_bg_bin_max_fail: [0.6, 0.2, 0.05, 0.01]
+    multiplier_discrete_bg_outside_bins_max_fail: 0.01
+    multiplier_discrete_fg_bins:
+      - [2.0, 5.0]
+      - [6.0, 12.0]
+      - [15.0, 50.0]
+      - [100.0, 500.0]
+    multiplier_discrete_fg_bin_min_fail: [0.2, 0.3, 0.01, 0.0]
+    multiplier_discrete_fg_bin_max_fail: [0.5, 0.4, 0.05, 0.01]
+    multiplier_discrete_fg_outside_bins_max_fail: 0.01
+

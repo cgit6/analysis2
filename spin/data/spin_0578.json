@@ -1,0 +1,139 @@
+{
+  "_meta": {
+    "index": 578,
+    "fetched_at": "2026-04-24T05:22:10.725243+00:00",
+    "source_url": "https://b939-202-39-33-47.ngrok-free.app/v1/spin?game=storm_of_seth1&gid=1801&bet=20&bet_mode=0&bet_mult=1&uid=true"
+  },
+  "data": {
+    "game": "storm_of_seth1",
+    "gameid": 1801,
+    "win": 0,
+    "bet": 20,
+    "betmode": 0,
+    "betmult": 1,
+    "gamemodes": [
+      {
+        "win": 0,
+        "modeid": 0,
+        "isend": true,
+        "trigger": 0,
+        "acts": [
+          {
+            "acttype": "InitBaseGenScreen",
+            "id": 0,
+            "round": 0,
+            "step": 0,
+            "act": 0,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0,
+            "screen": [
+              4,
+              3,
+              8,
+              6,
+              3,
+              6,
+              4,
+              1,
+              8,
+              3,
+              7,
+              8,
+              10,
+              9,
+              9,
+              3,
+              8,
+              8,
+              5,
+              9,
+              7,
+              5,
+              8,
+              5,
+              7,
+              10,
+              7,
+              5,
+              9,
+              5
+            ]
+          },
+          {
+            "acttype": "UpdateMulti",
+            "id": 1,
+            "round": 0,
+            "step": 0,
+            "act": 1,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0,
+            "screen": [
+              4,
+              3,
+              8,
+              6,
+              3,
+              6,
+              4,
+              1,
+              8,
+              3,
+              7,
+              8,
+              10,
+              9,
+              9,
+              3,
+              8,
+              8,
+              5,
+              9,
+              7,
+              5,
+              8,
+              5,
+              7,
+              10,
+              7,
+              5,
+              9,
+              5
+            ],
+            "ext": {
+              "nowmulti": 2,
+              "multisympos": [
+                7
+              ],
+              "multisymmults": [
+                2
+              ],
+              "NowTotalMult": 17
+            }
+          },
+          {
+            "acttype": "NoWinBaseScreen",
+            "id": 2,
+            "round": 0,
+            "step": 0,
+            "act": 2,
+            "is_round_end": true,
+            "is_step_end": true,
+            "nowtotalwin": 0,
+            "roundaccwin": 0,
+            "stepaccwin": 0,
+            "actwin": 0
+          }
+        ]
+      }
+    ],
+    "isend": true,
+    "spin_state": {
+      "start_b64u": "5XYlAZexGYEDAAAAAAAAAA",
+      "after_b64u": "OvzYB-yO2X4DAAAAAAAAAA"
+    }
+  }
+}
